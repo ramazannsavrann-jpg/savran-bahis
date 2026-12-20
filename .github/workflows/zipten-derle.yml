@@ -67,6 +67,8 @@ jobs:
           path: out/*.apk
 
       - name: APK'yi apk dalina koy (Claude indirebilsin)
+        # Yalnız main dalı yayınlar: deneme dallarındaki derleme, uygulama içi güncellemeye düşmez.
+        if: github.ref == 'refs/heads/main'
         continue-on-error: true
         run: |
           mkdir -p /tmp/apkrepo && cd /tmp/apkrepo
